@@ -1,0 +1,8 @@
+#world-layer { display: none; }
+.world-mode #world-layer { display: block; }
+.world-feature { cursor: pointer; }
+.world-feature rect { fill: rgb(93 208 255 / 0.13); stroke: rgb(159 227 255 / 0.72); stroke-width: 1.5; }
+.world-feature text { fill: #e9f8ff; text-anchor: middle; dominant-baseline: middle; font-size: 12px; font-weight: 700; pointer-events: none; }
+.world-feature:hover rect { fill: rgb(93 208 255 / 0.3); stroke: #fff; }
+.world-feature.target rect { fill: rgb(246 196 83 / 0.42); stroke: #f6c453; stroke-width: 2.5; }
+.world-feature.correct rect { fill: rgb(75 209 138 / 0.46); stroke: #4bd18a; stroke-width: 2.5; }

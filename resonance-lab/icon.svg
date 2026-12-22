@@ -1,0 +1,24 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="256" height="256" rx="64" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="86" fill="url(#core)" fill-opacity="0.22" stroke="url(#ring)" stroke-width="2"/>
+  <path d="M24 132C42 132 42 92 60 92C78 92 78 172 96 172C114 172 114 84 132 84C150 84 150 172 168 172C186 172 186 112 204 112C222 112 222 132 232 132" stroke="#74DEFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M24 124C42 124 42 164 60 164C78 164 78 84 96 84C114 84 114 172 132 172C150 172 150 84 168 84C186 84 186 144 204 144C222 144 222 124 232 124" stroke="#FFAE72" stroke-width="10" stroke-linecap="round" opacity="0.92"/>
+  <path d="M32 128H224" stroke="#F5F8FF" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <circle cx="82" cy="128" r="7" fill="#92FFD1"/>
+  <circle cx="128" cy="128" r="7" fill="#92FFD1"/>
+  <circle cx="174" cy="128" r="7" fill="#92FFD1"/>
+  <defs>
+    <linearGradient id="bg" x1="28" y1="18" x2="230" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1730"/>
+      <stop offset="1" stop-color="#08101E"/>
+    </linearGradient>
+    <linearGradient id="core" x1="128" y1="42" x2="128" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79DBFF"/>
+      <stop offset="1" stop-color="#7CAEFF"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="56" y1="58" x2="203" y2="201" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79DBFF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#7CAEFF" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+</svg>

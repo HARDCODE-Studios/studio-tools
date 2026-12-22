@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dayhooks</title>
+  <meta name="description" content="Practice the weekday of any date. Odd+11 and Conway, with a live list sheet.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-v2.png?v=20261008">
+  <link rel="shortcut icon" type="image/png" href="favicon-v2.png?v=20261008">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261008">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+  <header class="top">
+    <div class="top-lead">
+      <a class="brand" href="../">
+        <img src="logo-transparent.png" alt="" width="28" height="28">
+        <h1>Dayhooks</h1>
+      </a>
+      <nav class="seg" aria-label="Mode">
+        <button type="button" data-mode="learn">Learn</button>
+        <button type="button" data-mode="drill" class="on" aria-pressed="true">Drill</button>
+        <button type="button" data-mode="lab">Lab</button>
+      </nav>
+    </div>
+    <div class="top-controls">
+      <select id="focus" title="Focus" aria-label="Focus">
+        <option value="full">Full date</option>
+        <option value="mix">Mix</option>
+        <option value="days">Days</option>
+        <option value="leap">Leap years</option>
+        <option value="months">Months</option>
+        <option value="centuries">Century</option>
+        <option value="odd11">Year share</option>
+        <option value="year">Year day</option>
+        <option value="offset">Offset</option>
+        <option value="famous">Famous</option>
+      </select>
+      <select id="range" title="Years" aria-label="Years">
+        <option value="recent">1980-2035</option>
+        <option value="modern">1900-2099</option>
+        <option value="wide">1600-2299</option>
+      </select>
+      <select id="method" title="Method" aria-label="Method">
+        <option value="odd11">Odd+11</option>
+        <option value="conway">Conway 12s</option>
+      </select>
+      <fieldset class="seg sheet-toggle">
+        <legend>Sheet</legend>
+        <button type="button" data-sheet="coach" class="on">Coach</button>
+        <button type="button" data-sheet="sheet">Sheet</button>
+        <button type="button" data-sheet="off">Off</button>
+      </fieldset>
+    </div>
+  </header>
+
+  <main>
+    <section class="play" id="play" aria-live="polite"></section>
+    <aside class="sheet" id="sheet" aria-label="Cheatsheet"></aside>
+  </main>
+
+  <footer class="keys">
+    <div class="meta" id="score"></div>
+    <p class="keys-help">0-6 answer · H hint · R new date · Space next · ? sheet</p>
+  </footer>
+  <div class="toast" id="toast" hidden></div>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script src="app.js?v=16"></script>
+</body>
+</html>

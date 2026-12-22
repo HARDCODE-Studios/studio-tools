@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonance Lab | Standing Waves</title>
+  <meta name="description" content="A standalone lab for studying standing waves audibly and visually.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar">
+      <div class="titleblock">
+        <img class="title-icon" src="icon.svg" alt="Resonance Lab icon">
+        <p class="kicker">Resonance Lab</p>
+        <h1>Standing Waves</h1>
+      </div>
+
+      <div class="transport">
+        <button id="playToggle" class="primary-button" type="button">Start Audio</button>
+        <button id="resetButton" class="ghost-button" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <section class="mode-strip">
+        <button class="mode-button active" type="button" data-mode="standing" aria-pressed="true">Standing Wave</button>
+        <button class="mode-button" type="button" data-mode="cancellation" aria-pressed="false">Phase Cancellation</button>
+      </section>
+
+      <section class="graph-shell">
+        <div class="view-strip">
+          <button class="view-button active" type="button" data-view="linear" aria-pressed="true">Linear</button>
+          <button class="view-button" type="button" data-view="spiral" aria-pressed="false">Spiral</button>
+        </div>
+        <canvas id="waveCanvas" width="1280" height="720" aria-label="Standing wave visualization"></canvas>
+        <div class="graph-meta">
+          <span><i class="swatch swatch-a"></i>A</span>
+          <span><i class="swatch swatch-b"></i>B</span>
+          <span><i class="swatch swatch-sum"></i>Sum</span>
+          <span><i class="swatch swatch-node"></i>Nodes</span>
+        </div>
+      </section>
+
+      <section class="control-strip">
+        <label class="field field-frequency" data-field="frequency">
+          <span>Frequency (Hz)</span>
+          <div class="field-ui">
+            <input id="frequencyRange" class="field-range" type="range" min="0" max="1200" step="0.000001" value="220">
+            <button id="frequencyDisplay" class="value-button" type="button" data-input-target="frequency" aria-label="Edit frequency">220</button>
+            <input id="frequency" class="value-input is-hidden" type="text" inputmode="decimal" value="220">
+          </div>
+        </label>
+
+        <label class="field" data-field="amplitudeA">
+          <span>Amp A</span>
+          <div class="field-ui">
+            <input id="amplitudeARange" class="field-range" type="range" min="0" max="4" step="0.001" value="0.8">
+            <button id="amplitudeADisplay" class="value-button" type="button" data-input-target="amplitudeA" aria-label="Edit amplitude A">0.8</button>
+            <input id="amplitudeA" class="value-input is-hidden" type="text" inputmode="decimal" value="0.8">
+          </div>
+        </label>
+
+        <label class="field" data-field="amplitudeB">
+          <span>Amp B</span>
+          <div class="field-ui">
+            <input id="amplitudeBRange" class="field-range" type="range" min="0" max="4" step="0.001" value="0.8">
+            <button id="amplitudeBDisplay" class="value-button" type="button" data-input-target="amplitudeB" aria-label="Edit amplitude B">0.8</button>
+            <input id="amplitudeB" class="value-input is-hidden" type="text" inputmode="decimal" value="0.8">
+          </div>
+        </label>
+
+        <label class="field" data-field="phase">
+          <span>Phase (deg)</span>
+          <div class="field-ui">
+            <input id="phaseRange" class="field-range" type="range" min="-360" max="360" step="0.1" value="0">
+            <button id="phaseDisplay" class="value-button" type="button" data-input-target="phase" aria-label="Edit phase">0</button>
+            <input id="phase" class="value-input is-hidden" type="text" inputmode="decimal" value="0">
+          </div>
+        </label>
+
+        <label class="field" data-field="animationSpeed">
+          <span>Motion</span>
+          <div class="field-ui">
+            <input id="animationSpeedRange" class="field-range" type="range" min="0" max="12" step="0.01" value="1">
+            <button id="animationSpeedDisplay" class="value-button" type="button" data-input-target="animationSpeed" aria-label="Edit motion speed">1</button>
+            <input id="animationSpeed" class="value-input is-hidden" type="text" inputmode="decimal" value="1">
+          </div>
+        </label>
+
+        <label class="field" data-field="volume">
+          <span>Volume</span>
+          <div class="field-ui">
+            <input id="volumeRange" class="field-range" type="range" min="0" max="1" step="0.001" value="0.18">
+            <button id="volumeDisplay" class="value-button" type="button" data-input-target="volume" aria-label="Edit volume">0.18</button>
+            <input id="volume" class="value-input is-hidden" type="text" inputmode="decimal" value="0.18">
+          </div>
+        </label>
+      </section>
+
+      <section class="preset-strip">
+        <button class="preset-button" type="button" data-preset="fundamental">Fundamental</button>
+        <button class="preset-button" type="button" data-preset="second-harmonic">2nd Harmonic</button>
+        <button class="preset-button" type="button" data-preset="mismatch">Mismatch</button>
+        <button class="preset-button" type="button" data-preset="earth-solar-reference">Solar Ref</button>
+        <button class="preset-button" type="button" data-preset="earth-sidereal-reference">Sidereal Ref</button>
+        <button class="preset-button" type="button" data-preset="earth-solar-audible">Solar Audible</button>
+        <button class="preset-button" type="button" data-preset="earth-sidereal-audible">Sidereal Audible</button>
+        <button class="preset-button" type="button" data-preset="glass-bloom">Glass Bloom</button>
+        <button class="preset-button" type="button" data-preset="night-lattice">Night Lattice</button>
+        <button class="preset-button" type="button" data-preset="pi-wall">Pi Wall</button>
+      </section>
+
+      <section class="status-strip">
+        <div class="status-item"><span>Audio</span><strong id="audioState">Idle</strong></div>
+        <div class="status-item"><span>Wavelength</span><strong id="wavelengthValue">1.559 m</strong></div>
+        <div class="status-item"><span>Node Gap</span><strong id="nodeSpacingValue">0.780 m</strong></div>
+        <div class="status-item"><span>Node to Antinode</span><strong id="quarterWaveValue">0.390 m</strong></div>
+        <div class="status-item"><span>Nodes</span><strong id="nodeCountValue">5</strong></div>
+        <div class="status-item"><span>Pattern</span><strong id="patternQuality">Near-ideal</strong></div>
+        <div class="status-item"><span>Mode</span><strong id="modeValue">Audible</strong></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

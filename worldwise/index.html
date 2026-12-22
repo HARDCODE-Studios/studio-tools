@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worldwise</title>
+  <meta name="description" content="Interactive world geography, flag, and map practice.">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="world.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../"><img src="logo-transparent.png" alt="" width="34" height="34"><span>Worldwise</span></a>
+    <nav class="modes" aria-label="Quiz mode"><button class="on" data-mode="find">Find on map</button><button data-mode="name">Name the highlight</button><button data-mode="flag">Flag match</button><button data-mode="explore">Explore</button></nav>
+    <div class="controls"><label><span class="sr-only">Quiz content</span><select id="quiz-content"><option value="countries">Countries</option><option value="cities">Cities & capitals</option><option value="landmarks">Landmarks & landforms</option><option value="world">Oceans & continents</option></select></label><label><span class="sr-only">Map display</span><select id="map-style"><option value="plain">Outline map</option><option value="flags">Flag memory view</option></select></label><button id="new-round" class="button">New round</button></div>
+  </header>
+  <main>
+    <section class="game-panel" aria-live="polite">
+      <div class="status-row"><span id="mode-label">Find on map</span><span id="score">0 correct · 0 attempts</span></div>
+      <div id="prompt" class="prompt"><p>Loading the world map…</p></div>
+      <div id="map-wrap" class="map-wrap"><svg id="world-map" role="img" aria-label="Interactive world map"></svg><div id="map-loading" class="map-loading">Loading country outlines…</div></div>
+      <form id="answer-form" class="answer-form" hidden autocomplete="off"><label for="country-answer">Country name</label><div class="typeahead"><input id="country-answer" type="text" placeholder="Start typing a country…" aria-autocomplete="list" aria-controls="suggestions"><ul id="suggestions" role="listbox"></ul></div><button class="button" type="submit">Check answer</button></form>
+      <p id="feedback" class="feedback"></p>
+    </section>
+    <aside class="side-panel">
+      <section><h2>How to play</h2><p id="instructions">Read the country name, then click it on the map.</p></section>
+      <section id="country-card" hidden><img id="country-flag" alt=""><div><span class="eyebrow">Selected country</span><h2 id="country-name"></h2><p id="country-meta"></p></div></section>
+      <section><h2>Map keys</h2><div class="legend"><span><i class="legend-target"></i>Target</span><span><i class="legend-selected"></i>Selected</span><span><i class="legend-correct"></i>Correct</span></div><p class="fine-print">Flag memory view textures the active country with its flag. Flag and country data load from public country-data services.</p></section>
+    </aside>
+  </main>
+  <footer><span>Keyboard: N new round · Esc clear answer</span><span id="data-status"></span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="app.js"></script>
+</body>
+</html>

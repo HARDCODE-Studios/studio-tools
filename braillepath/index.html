@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BraillePath</title>
+<meta name="description" content="A focused trainer for uncontracted English Braille.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-v2.png?v=20261008">
+<link rel="shortcut icon" type="image/png" href="favicon-v2.png?v=20261008">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261008">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../dayhooks/styles.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+<div class="top-lead">
+<a class="brand" href="../">
+<img src="logo-transparent.png" alt="" width="28" height="28">
+<h1>BraillePath</h1>
+</a>
+<nav class="seg" aria-label="Mode">
+<button data-mode="learn">Learn</button>
+<button data-mode="drill" class="on">Drill</button>
+<button data-mode="lab">Lab</button>
+</nav>
+</div>
+<div class="top-controls">
+<select id="focus" aria-label="Focus">
+<option value="mix">Mixed practice</option>
+<option value="letters">Letters</option>
+<option value="numbers">Numbers</option>
+<option value="punctuation">Punctuation</option>
+</select>
+<select id="pace" aria-label="Pace">
+<option value="starter">Starter set</option>
+<option value="full">Full set</option>
+</select>
+<fieldset class="seg sheet-toggle">
+<legend>Sheet</legend>
+<button data-sheet="coach" class="on">Coach</button>
+<button data-sheet="sheet">Sheet</button>
+<button data-sheet="off">Off</button>
+</fieldset>
+</div>
+</header>
+<main>
+<section class="play" id="play" aria-live="polite">
+</section>
+<aside class="sheet" id="sheet" aria-label="Braille reference">
+</aside>
+</main>
+<footer class="keys">
+<div class="meta" id="score">
+</div>
+<p class="keys-help">1–4 answer · H hint · R new card · Space next · ? sheet</p>
+</footer>
+<script src="app.js">
+</script>
+</body>
+</html>

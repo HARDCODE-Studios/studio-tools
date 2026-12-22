@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Atlas</title>
+<meta name="description" content="A visual constellation and deep-sky object learning atlas.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../">
+<img src="logo-transparent.png" alt="" width="34" height="34">
+<span>Cosmic Atlas</span>
+</a>
+<nav aria-label="Quiz mode">
+<button class="on" data-mode="find">Find constellation</button>
+<button data-mode="name">Name the highlight</button>
+<button data-mode="object">Object match</button>
+<button data-mode="explore">Explore</button>
+</nav>
+<div class="controls">
+<select id="sky-view" aria-label="Sky view">
+<option value="labels">Constellation labels</option>
+<option value="lines">Star-line view</option>
+<option value="minimal">Minimal sky</option>
+</select>
+<button id="new-round">New round</button>
+</div>
+</header>
+<main>
+<section class="atlas">
+<div class="status">
+<span id="mode-label">Find constellation</span>
+<span id="score">0 correct · 0 attempts</span>
+</div>
+<div id="prompt" class="prompt">
+<p>Charting the night sky…</p>
+</div>
+<div id="sky-wrap">
+<canvas id="stars">
+</canvas>
+<svg id="sky-map" role="img" aria-label="Interactive constellation map">
+</svg>
+<div class="loading" id="loading">Preparing star map…</div>
+</div>
+<form id="answer-form" hidden autocomplete="off">
+<label for="answer">Constellation name</label>
+<div class="typeahead">
+<input id="answer" placeholder="Start typing…" aria-autocomplete="list" aria-controls="suggestions">
+<ul id="suggestions" role="listbox">
+</ul>
+</div>
+<button>Check answer</button>
+</form>
+<p id="feedback" class="feedback">
+</p>
+</section>
+<aside>
+<section id="visual-card">
+<div class="image-wrap">
+<img id="visual" alt="" hidden>
+<span id="visual-fallback">✦</span>
+</div>
+<div>
+<span class="eyebrow" id="visual-type">Selected</span>
+<h2 id="visual-title">Explore the sky</h2>
+<p id="visual-copy">Click a constellation to reveal its stars and related cosmic objects.</p>
+</div>
+</section>
+<section>
+<h2>How to play</h2>
+<p id="instructions">Read the constellation name, then click its region in the sky.</p>
+</section>
+<section>
+<h2>Map key</h2>
+<div class="legend">
+<span>
+<i class="target">
+</i>Target</span>
+<span>
+<i class="selected">
+</i>Selected</span>
+<span>
+<i class="correct">
+</i>Correct</span>
+</div>
+<p class="fine">Images are automatically loaded from Wikimedia/Wikipedia summaries where available. Star layouts are learning cues, not an observing chart.</p>
+</section>
+</aside>
+</main>
+<footer>
+<span>Keyboard: N new round · Esc clear answer</span>
+<span id="data-status">
+</span>
+</footer>
+<script src="app.js">
+</script>
+</body>
+</html>
